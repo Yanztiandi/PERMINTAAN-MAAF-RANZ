@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Untuk Cici</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: #000000;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+}/* HOLOGRAM 3D */ .holo { position: absolute; width: 120%; height: 120%; background: linear-gradient(45deg, rgba(255,0,150,0.15), rgba(0,200,255,0.1)); filter: blur(80px); animation: float 8s ease-in-out infinite; z-index: -2; } @keyframes float { 0% { transform: translate(-10%, -10%); } 50% { transform: translate(10%, 10%); } 100% { transform: translate(-10%, -10%); } }
+
+/* Lights */ .light { position: absolute; width: 25px; height: 25px; background: pink; border-radius: 50%; filter: blur(10px); opacity: .55; animation: drift 6s infinite alternate ease-in-out; } @keyframes drift { from { transform: translateY(0px); } to { transform: translateY(-50px); } }
+
+.container { width: 90%; max-width: 420px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border-radius: 20px; padding: 25px; box-shadow: 0 0 40px rgba(255, 0, 150, 0.3); animation: fadeIn 1.2s ease forwards; }
+
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+.step { display: none; } .active { display: block; }
+
+button { width: 100%; padding: 14px; margin-top: 12px; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; } .btn-yes { background: #ff3cac; color: white; box-shadow: 0 0 15px #ff3cacaa; } .btn-no { background: #333; color: white; } .btn-wa { background: #25D366; color: white; box-shadow: 0 0 12px #25d366aa; } /* HOLOGRAM SCAN LINES / .scanlines { pointer-events: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient( to bottom, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 2px, rgba(0,0,0,0) 4px, rgba(0,0,0,0) 6px ); animation: scanmove 6s linear infinite; z-index: -1; } @keyframes scanmove { 0% { transform: translateY(-20%); } 100% { transform: translateY(20%); } } .holo-love{ position:absolute; top:10px; left:50%; transform:translateX(-50%); font-size:45px; color:#ff3cacaa; text-shadow:0 0 6px #ff3cac55, 0 0 14px #ff3cac55; opacity:0.7; animation:holoFade 3s infinite ease-in-out; } @keyframes holoFade{ 0%{opacity:0.55; transform:translateX(-50%) scale(1);} 50%{opacity:0.9; transform:translateX(-50%) scale(1.15);} 100%{opacity:0.55; transform:translateX(-50%) scale(1);} } @keyframes neonPulse{ 0%{transform:translateX(-50%) scale(1); opacity:0.8;} 50%{transform:translateX(-50%) scale(1.25); opacity:1;} 100%{transform:translateX(-50%) scale(1); opacity:0.8;} }@keyframes holoPulse{0%{transform:translateX(-50%) scale(1);opacity:0.7;}50%{transform:translateX(-50%) scale(1.25);opacity:1;}100%{transform:translateX(-50%) scale(1);opacity:0.7;}} / Neon fire glow / .holo-love::after{ content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:80px; height:80px; border-radius:50%; background:radial-gradient(circle,#ff3cac55 0%,transparent 70%); filter:blur(25px); animation:fire 2.2s infinite ease-in-out; } @keyframes fire{ 0%{opacity:0.5; transform:translateX(-50%) scale(1);}
+50%{opacity:1; transform:translateX(-50%) scale(1.35);} 100%{opacity:0.5; transform:translateX(-50%) scale(1);} } / Floating neon particles / .neon-particle{ position:absolute; width:6px; height:6px; border-radius:50%; background:#ff3cac; box-shadow:0 0 12px #ff3cac; opacity:0.7; animation:floatParticle 6s infinite ease-in-out; } @keyframes floatParticle{ 0%{transform:translateY(0) scale(1);} 50%{transform:translateY(-40px) scale(1.4); opacity:1;} 100%{transform:translateY(0) scale(1); opacity:0.7;} } / hologram floating hearts / .holo-heart{ position:absolute; font-size:32px; color:#ff3cac33; text-shadow:0 0 8px #ff3cac33; animation:floatH 7s infinite ease-in-out; } @keyframes floatH{ 0%{transform:translateY(0);} 50%{transform:translateY(-40px);} 100%{transform:translateY(0);} } / GIANT HEART BACKGROUND */ .big-heart-bg{ position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 260px; color: #ff3cac22; text-shadow: 0 0 35px #ff3cac55, 0 0 80px #ff3cac33; animation: heartBeat 2.2s infinite ease-in-out; z-index: -5; } @keyframes heartBeat{ 0%{ transform: translate(-50%, -50%) scale(1); opacity:0.25; } 25%{ transform: translate(-50%, -50%) scale(1.12); opacity:0.40; } 50%{ transform: translate(-50%, -50%) scale(1.22); opacity:0.55; } 75%{ transform: translate(-50%, -50%) scale(1.12); opacity:0.40; } 100%{ transform: translate(-50%, -50%) scale(1); opacity:0.25; } } </style>
+
+</head>
+<body>
+<div class="big-heart-bg">❤️</div>
+<div class="scanlines"></div><div class="holo"></div>
+<div class="light" style="top:20%; left:10%;"></div>
+<div class="light" style="top:70%; left:80%; animation-delay:1.5s;"></div>
+<div class="light" style="top:50%; left:40%; animation-delay:2.5s;"></div><div class="container">
+    <!-- STEP 1 -->
+    <div id="step1" class="step active">
+        <h2>Cici, aku mau bicara sebentar.</h2>
+        <button onclick="nextStep(2)" class="btn-yes">Lanjut</button>
+    </div><!-- STEP 2 -->
+<div id="step2" class="step">
+    <h2>GW ingin minta maaf.</h2>
+    <p>Kemarin karena gw cape habis nugas dan gw cemburu jadinya kaya gini</p>
+    <button onclick="nextStep(3)" class="btn-yes">Lanjut</button>
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="step">
+    <h2>Cici mau memaafkan aku?</h2>
+    <button class="btn-yes" onclick="answer(true)">Iya</button>
+    <button class="btn-no" onclick="answer(false)">Tidak</button>
+</div>
+
+<!-- STEP 4 -->
+<div id="step4" class="step">
+    <h2 id="finalText"></h2>
+    <p><i>Ilham sedang menunggu chat dari kamu…</i></p>
+    <button class="btn-wa" id="waBtn" onclick="goWA()">Chat Ilham di WhatsApp</button>
+</div>
+
+</div><script>
+const BOT_TOKEN = "8282745427:AAH0JKlWbcm0SQX2vm2Bs_HhWwabGMoC5mE";
+const CHAT_ID = "8116752882";
+
+function nextStep(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + n).classList.add('active');
+}
+
+function answer(isForgive) {
+    let text = isForgive
+        ? "Cici memilih: Iya"
+        : "Cici memilih: Tidak";
+
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: CHAT_ID, text })
+    });
+
+    document.getElementById('finalText').innerText = isForgive
+        ? "Terima kasih. Ini berarti banyak buat aku."
+        : "Aku menghargai jawabanmu. Terima kasih sudah mendengarkan.";
+
+    nextStep(4);
+}
+
+function goWA() {
+    window.location.href = "https://wa.me/6285719253841";
+}
+</script><div class="holo" style="animation-duration:12s; opacity:0.6;"></div>
+  <div class="holo-love">
+    ❤️
+  </div>
+  <div class="neon-particle" style="top:20%; left:30%; animation-delay:0s;"></div>
+  <div class="neon-particle" style="top:60%; left:70%; animation-delay:1.2s;"></div>
+  <div class="neon-particle" style="top:40%; left:50%; animation-delay:2s;"></div>
+  <div class="neon-particle" style="top:75%; left:20%; animation-delay:2.8s;"></div>
+  <div class="holo-heart" style="top:20%; left:15%; animation-delay:0s;">❤️</div>
+  <div class="holo-heart" style="top:55%; left:80%; animation-delay:1s;">❤️</div>
+  <div class="holo-heart" style="top:40%; left:60%; animation-delay:2s;">❤️</div>
+  <div class="holo-heart" style="top:75%; left:30%; animation-delay:3s;">❤️</div>
+</body>
+</html>
